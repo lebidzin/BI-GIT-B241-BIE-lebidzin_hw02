@@ -20,12 +20,16 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
+// This is helper function.
+// It is eventually used by stack_push() for resize inner data structures.
 static void stack_realloc(struct stack_ctx *ctx)
 {
 	ctx->stack_size = 2 * ctx->stack_size;
 	ctx->data = (int *) realloc(ctx->data, ctx->stack_size * sizeof(int));
 }
 
+// Initialize empty stack of size initial_stack_size.
+// Returns: complete stack's context.
 struct stack_ctx *stack_init(int initial_stack_size)
 {
 	struct stack_ctx *ctx = (struct stack_ctx *) malloc(sizeof(struct stack_ctx));
@@ -37,12 +41,14 @@ struct stack_ctx *stack_init(int initial_stack_size)
 	return ctx;
 }
 
+// Free inner data structures and stack's context.
 void stack_destroy(struct stack_ctx *ctx)
 {
 	free(ctx->data);
 	free(ctx);
 }
 
+// Push one number to stack
 void stack_push(struct stack_ctx *ctx, int num)
 {
 	if (ctx->pointer == ctx->stack_size) {
@@ -52,16 +58,22 @@ void stack_push(struct stack_ctx *ctx, int num)
 	ctx->data[ctx->pointer++] = num;
 }
 
+// Pop top-most number from stack
+// Returns: stored number
 int stack_pop(struct stack_ctx *ctx)
 {
 	return ctx->data[--ctx->pointer];
 }
 
+// Check stack status
+// Returns: true if stack is empty; false otherwise
 bool stack_is_empty(struct stack_ctx *ctx)
 {
 	return (ctx->pointer == 0);
 }
 
+// Check how much items are stored
+// Returns: Count of stored numbers
 bool stack_has_items(struct stack_ctx *ctx)
 {
 	return (ctx->pointer != 0);
