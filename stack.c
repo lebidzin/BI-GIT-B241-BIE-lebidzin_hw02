@@ -61,3 +61,8 @@ bool stack_is_empty(struct stack_ctx *ctx)
 {
 	return (ctx->pointer == 0);
 }
+
+bool stack_has_items(struct stack_ctx *ctx)
+{
+	return (ctx->pointer != 0);
+}

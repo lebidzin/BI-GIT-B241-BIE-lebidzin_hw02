@@ -31,5 +31,6 @@ void stack_destroy(struct stack_ctx *ctx);
 void stack_push(struct stack_ctx *ctx, int num);
 int stack_pop(struct stack_ctx *ctx);
 bool stack_is_empty(struct stack_ctx *ctx);
+bool stack_has_items(struct stack_ctx *ctx);
 
 #endif //STACK_H
