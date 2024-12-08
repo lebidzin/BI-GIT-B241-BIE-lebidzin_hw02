@@ -59,9 +59,5 @@ int stack_pop(struct stack_ctx *ctx)
 
 bool stack_is_empty(struct stack_ctx *ctx)
 {
-	if (ctx->pointer == 0) {
-		return true;
-	} else {
-		return false;
-	}
+	return (ctx->pointer == 0);
 }
